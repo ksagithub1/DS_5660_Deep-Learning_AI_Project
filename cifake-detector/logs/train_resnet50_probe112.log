@@ -1,0 +1,46 @@
+device: mps
+train 90000  val 10000  test 20000
+trainable params: 0.00M
+/Users/kevinamanna/Vanderbilt/Academics/Semester 3/Deep Learning/Project/cifake-detector/scripts/../detector/data.py:124: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:214.)
+  t = torch.from_numpy(np.ascontiguousarray(img)).permute(2, 0, 1).float() / 255.0
+step 20/703 ep 0.03 loss 0.6633 acc 0.6226 0.1min (357.2 img/s)
+step 40/703 ep 0.06 loss 0.5971 acc 0.6833 0.2min (459.7 img/s)
+step 60/703 ep 0.09 loss 0.5264 acc 0.7347 0.3min (510.6 img/s)
+step 80/703 ep 0.11 loss 0.4686 acc 0.7755 0.3min (543.5 img/s)
+step 100/703 ep 0.14 loss 0.4250 acc 0.8043 0.4min (564.8 img/s)
+step 120/703 ep 0.17 loss 0.3884 acc 0.8270 0.4min (580.6 img/s)
+step 140/703 ep 0.20 loss 0.3664 acc 0.8402 0.5min (591.1 img/s)
+  quick-val loss 0.3074 acc 0.8690
+step 160/703 ep 0.23 loss 0.3459 acc 0.8539 0.6min (549.6 img/s)
+step 180/703 ep 0.26 loss 0.3310 acc 0.8621 0.7min (560.3 img/s)
+step 200/703 ep 0.28 loss 0.3155 acc 0.8684 0.7min (569.3 img/s)
+step 220/703 ep 0.31 loss 0.3082 acc 0.8724 0.8min (576.6 img/s)
+step 240/703 ep 0.34 loss 0.3006 acc 0.8745 0.9min (581.7 img/s)
+step 260/703 ep 0.37 loss 0.2966 acc 0.8760 0.9min (586.7 img/s)
+step 280/703 ep 0.40 loss 0.2906 acc 0.8811 1.0min (591.0 img/s)
+step 300/703 ep 0.43 loss 0.2862 acc 0.8826 1.1min (594.6 img/s)
+  quick-val loss 0.2652 acc 0.8960
+step 320/703 ep 0.46 loss 0.2845 acc 0.8824 1.2min (573.0 img/s)
+step 340/703 ep 0.48 loss 0.2861 acc 0.8809 1.3min (577.5 img/s)
+step 360/703 ep 0.51 loss 0.2839 acc 0.8846 1.3min (581.6 img/s)
+step 380/703 ep 0.54 loss 0.2729 acc 0.8898 1.4min (585.1 img/s)
+step 400/703 ep 0.57 loss 0.2687 acc 0.8894 1.5min (588.3 img/s)
+step 420/703 ep 0.60 loss 0.2672 acc 0.8910 1.5min (591.3 img/s)
+step 440/703 ep 0.63 loss 0.2648 acc 0.8906 1.6min (594.2 img/s)
+  quick-val loss 0.2538 acc 0.8970
+step 460/703 ep 0.65 loss 0.2613 acc 0.8943 1.7min (579.4 img/s)
+step 480/703 ep 0.68 loss 0.2608 acc 0.8947 1.8min (582.3 img/s)
+step 500/703 ep 0.71 loss 0.2626 acc 0.8956 1.8min (585.1 img/s)
+step 520/703 ep 0.74 loss 0.2658 acc 0.8915 1.9min (587.6 img/s)
+step 540/703 ep 0.77 loss 0.2667 acc 0.8909 2.0min (590.0 img/s)
+step 560/703 ep 0.80 loss 0.2672 acc 0.8924 2.0min (592.3 img/s)
+step 580/703 ep 0.83 loss 0.2644 acc 0.8961 2.1min (594.4 img/s)
+step 600/703 ep 0.85 loss 0.2663 acc 0.8947 2.1min (596.4 img/s)
+  quick-val loss 0.2479 acc 0.9000
+step 620/703 ep 0.88 loss 0.2668 acc 0.8944 2.3min (585.2 img/s)
+step 640/703 ep 0.91 loss 0.2661 acc 0.8942 2.3min (587.2 img/s)
+step 660/703 ep 0.94 loss 0.2643 acc 0.8951 2.4min (589.2 img/s)
+step 680/703 ep 0.97 loss 0.2669 acc 0.8931 2.5min (591.0 img/s)
+step 700/703 ep 1.00 loss 0.2613 acc 0.8953 2.5min (592.8 img/s)
+  quick-val loss 0.2505 acc 0.8950
+FINAL full-val (10% stratified holdout) loss 0.2451 acc 0.9041

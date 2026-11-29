@@ -1,0 +1,32 @@
+{
+ "default": "ResNet-50 (fine-tuned, 112 px)",
+ "models": {
+  "ResNet-50 (fine-tuned, 112 px)": {
+   "arch": "resnet50",
+   "kwargs": {
+    "mode": "upsample",
+    "size": 112
+   },
+   "file": "resnet50_ft112_fp16.pt",
+   "temperature": 0.8738667368888855,
+   "test_accuracy": 0.9623
+  },
+  "ResNet-50 (linear probe, 112 px)": {
+   "arch": "resnet50",
+   "kwargs": {
+    "mode": "upsample",
+    "size": 112
+   },
+   "file": "resnet50_probe112.pt",
+   "temperature": 0.7544691562652588,
+   "test_accuracy": 0.9048
+  },
+  "Baseline CNN": {
+   "arch": "baseline",
+   "kwargs": {},
+   "file": "baseline.pt",
+   "temperature": 0.9218250513076782,
+   "test_accuracy": 0.94745
+  }
+ }
+}

@@ -1,0 +1,10 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Large dataset (exceeds GitHub's 100MB file limit) - regenerate with scripts/prepare_data.py
+cifake-detector/data/cifake.npz

@@ -1,0 +1,27 @@
+device: cpu
+train 22500  val 10000  test 20000
+trainable params: 23.50M
+/home/claude/cifake-detector/scripts/../detector/data.py:124: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  t = torch.from_numpy(np.ascontiguousarray(img)).permute(2, 0, 1).float() / 255.0
+step 20/351 ep 0.06 loss 0.6991 acc 0.4558 0.4min (49.8 img/s)
+step 40/351 ep 0.11 loss 0.6917 acc 0.5099 0.8min (50.4 img/s)
+step 60/351 ep 0.17 loss 0.6800 acc 0.5653 1.3min (51.1 img/s)
+step 80/351 ep 0.23 loss 0.6625 acc 0.6206 1.7min (50.6 img/s)
+step 100/351 ep 0.28 loss 0.6420 acc 0.6558 2.1min (50.8 img/s)
+  quick-val loss 0.5799 acc 0.7555
+step 120/351 ep 0.34 loss 0.6168 acc 0.6923 2.7min (47.8 img/s)
+step 140/351 ep 0.40 loss 0.5898 acc 0.7183 3.1min (48.5 img/s)
+step 160/351 ep 0.46 loss 0.5660 acc 0.7381 3.5min (48.9 img/s)
+step 180/351 ep 0.51 loss 0.5497 acc 0.7494 3.9min (49.2 img/s)
+step 200/351 ep 0.57 loss 0.5290 acc 0.7614 4.3min (49.4 img/s)
+  quick-val loss 0.4538 acc 0.8155
+step 220/351 ep 0.63 loss 0.5098 acc 0.7720 4.9min (47.8 img/s)
+step 240/351 ep 0.68 loss 0.4948 acc 0.7766 5.3min (48.0 img/s)
+step 260/351 ep 0.74 loss 0.4813 acc 0.7822 5.7min (48.2 img/s)
+step 280/351 ep 0.80 loss 0.4798 acc 0.7809 6.2min (48.4 img/s)
+step 300/351 ep 0.85 loss 0.4668 acc 0.7881 6.6min (48.6 img/s)
+  quick-val loss 0.4200 acc 0.8230
+step 320/351 ep 0.91 loss 0.4606 acc 0.7945 7.2min (47.6 img/s)
+step 340/351 ep 0.97 loss 0.4576 acc 0.7940 7.6min (47.9 img/s)
+  quick-val loss 0.4197 acc 0.8260
+FINAL full-val (10% stratified holdout) loss 0.4121 acc 0.8309

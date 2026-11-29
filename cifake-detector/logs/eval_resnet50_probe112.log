@@ -1,0 +1,55 @@
+/Users/kevinamanna/Vanderbilt/Academics/Semester 3/Deep Learning/Project/cifake-detector/scripts/evaluate.py:59: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  return float(t.exp())
+{
+ "name": "resnet50_probe112",
+ "test": {
+  "accuracy": 0.9048,
+  "precision": 0.8851569933396765,
+  "recall": 0.9303,
+  "f1": 0.9071672354948805,
+  "roc_auc": 0.9687317649999999,
+  "confusion": [
+   [
+    8793,
+    1207
+   ],
+   [
+    697,
+    9303
+   ]
+  ]
+ },
+ "temperature": 0.7544691562652588
+}
+ECE raw 0.0357  ->  TS 0.0050
+  jpeg         95: acc 0.9075 auc 0.9708
+  jpeg         85: acc 0.9135 auc 0.9727
+  jpeg         75: acc 0.9090 auc 0.9702
+  jpeg         60: acc 0.9080 auc 0.9683
+  jpeg         45: acc 0.8980 auc 0.9594
+  jpeg         30: acc 0.8850 auc 0.9572
+  jpeg         15: acc 0.8290 auc 0.9221
+  blur        0.3: acc 0.9090 auc 0.9695
+  blur        0.5: acc 0.9065 auc 0.9659
+  blur       0.75: acc 0.8925 auc 0.9576
+  blur        1.0: acc 0.8535 auc 0.9339
+  blur        1.5: acc 0.7645 auc 0.8735
+  blur        2.0: acc 0.7265 auc 0.8240
+  rescale   0.875: acc 0.9030 auc 0.9625
+  rescale    0.75: acc 0.9025 auc 0.9612
+  rescale   0.625: acc 0.8850 auc 0.9541
+  rescale     0.5: acc 0.8475 auc 0.9368
+  rescale   0.375: acc 0.7880 auc 0.9025
+  noise         2: acc 0.9050 auc 0.9704
+  noise         4: acc 0.8990 auc 0.9662
+  noise         8: acc 0.8820 auc 0.9529
+  noise        12: acc 0.8540 auc 0.9407
+  noise        16: acc 0.8185 auc 0.9299
+  noise        24: acc 0.7470 auc 0.8979
+  crop        0.9: acc 0.9000 auc 0.9640
+  crop        0.8: acc 0.8825 auc 0.9557
+  crop        0.7: acc 0.8260 auc 0.9311
+  crop        0.6: acc 0.7440 auc 0.9051
+  crop        0.5: acc 0.6615 auc 0.8392
+done in 2.3 min

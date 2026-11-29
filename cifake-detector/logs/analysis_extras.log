@@ -1,0 +1,5 @@
+Colour moments (7 numbers) 0.61535
+Colour histograms (48 bins) 0.6659
+Edge / high-frequency energy (5 numbers) 0.8175
+[{'name': 'Colour moments (7 numbers)', 'acc': 0.61535}, {'name': 'Colour histograms (48 bins)', 'acc': 0.6659}, {'name': 'Edge / high-frequency energy (5 numbers)', 'acc': 0.8175}, {'name': 'All of the above combined', 'acc': 0.87265}, {'name': 'Raw pixels, linear (3,072 inputs)', 'acc': 0.67095}]
+high-frequency log-magnitude difference (fake - real): 0.2623586654663086

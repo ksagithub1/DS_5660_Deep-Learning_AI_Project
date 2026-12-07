@@ -24,6 +24,8 @@ Training ran on CPU only, so the ResNet-50 was fine-tuned at 112 px instead of t
 
 ## Try it
 
+**Live demo: https://ksagithub1.github.io/DS_5660_Deep-Learning_AI_Project/**
+
 **Website (recommended).** Everything runs in the browser with TensorFlow.js. You can upload an image, see Grad-CAM, stress-test it with corruptions, attack it with PGD, and browse the results. No Python is needed:
 
 ```bash

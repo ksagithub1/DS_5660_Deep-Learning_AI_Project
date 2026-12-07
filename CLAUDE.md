@@ -79,6 +79,10 @@ python scripts/make_deploy.py      # refreshes weights/deploy_config.json + app/
 ```
 `build_web.py` uses `resnet50_ft224` automatically when `results/eval_resnet50_ft224.json` exists. Otherwise it uses `resnet50_ft112`.
 
+## Live site
+
+`dist/` is deployed to https://ksagithub1.github.io/DS_5660_Deep-Learning_AI_Project/ by `.github/workflows/pages.yml` on every push to `main` that touches `dist/`. To update the live site, rebuild, copy into `dist/`, and push.
+
 ## Conventions and gotchas
 
 - Labels: 0 = REAL, 1 = FAKE (AI-generated). The positive class for metrics is FAKE.

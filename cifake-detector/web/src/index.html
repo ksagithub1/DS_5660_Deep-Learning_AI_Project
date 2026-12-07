@@ -193,7 +193,14 @@ select { background: var(--panel); border: 1px solid var(--line); border-radius:
 .toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 8px; font-size: .86rem; z-index: 50; max-width: calc(100% - 32px); }
 footer { border-top: 1px solid var(--line); padding-block: 22px; color: var(--muted); font-size: .8rem; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Simplified: classifier only */
+nav.tabs, #v-stress, #v-attack, #v-explore, #v-results, #v-method,
+#modelSeg, #cmpBox, #camSeg, #trace, .panel:has(#trace), .panel:has(#optJpeg),
+figure:has(#cOcc), figure:has(#cSal), figure:has(#cSpec), figure:has(#cUp) { display: none !important; }
+#v-analyze { display: block !important; }
 </style>
+
 
 <header class="bar">
   <div class="wrap">
@@ -217,7 +224,7 @@ footer { border-top: 1px solid var(--line); padding-block: 22px; color: var(--mu
     <div class="view-head">
       <div><div class="eyebrow">Live detector · runs entirely in your browser</div>
         <h2>Is this image a real photo or AI-generated?</h2>
-        <p>Drop any image. It is centre-cropped and downscaled to 32×32 to match the CIFAKE training data, then classified by the fine-tuned ResNet-50. Every explanation below is computed live with autodiff on the same weights.</p></div>
+        <p>Upload an image or pick a sample. A fine-tuned ResNet-50 tells you whether it looks like a real photo or an AI-generated image, and the heatmap shows which areas it focused on.</p></div>
       <div class="seg" role="group" aria-label="Model" id="modelSeg">
         <button data-m="resnet" aria-pressed="true">ResNet-50</button>
         <button data-m="baseline" aria-pressed="false">Baseline CNN</button>
@@ -261,7 +268,7 @@ footer { border-top: 1px solid var(--line); padding-block: 22px; color: var(--mu
 
         <div class="panel">
           <div class="row" style="justify-content:space-between">
-            <h3>Why the model decided</h3>
+            <h3>Where the model looked</h3>
             <div class="seg" role="group" aria-label="Explain class" id="camSeg">
               <button data-t="pred" aria-pressed="true">Predicted</button>
               <button data-t="1" aria-pressed="false">AI evidence</button>

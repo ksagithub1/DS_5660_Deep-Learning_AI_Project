@@ -102,7 +102,8 @@ def main():
         "main_eval": MAIN, "baseline_eval": BASE,
         "logs": r4(logs), "audit": r4(audit), "spectra": r4(spectra) if spectra else None,
         "web_models": {"resnet": {"file": "resnet50", "short": "ResNet-50", "long": f"Fine-tuned ResNet-50 · bilinear 32→{MAIN_SIZE}"},
-                       "baseline": {"file": "baseline", "short": "Baseline CNN", "long": "Baseline CNN · native 32×32"}},
+                       "baseline": {"file": "baseline", "short": "Baseline CNN", "long": "Baseline CNN · native 32×32"},
+                       "probe": {"file": "probe", "short": "Linear probe", "long": "ResNet-50 linear probe (frozen backbone) · bilinear 32→112"}},
         "method": method,
     }
     src = os.path.join(ROOT, "web", "src")
@@ -115,7 +116,7 @@ def main():
     os.makedirs(os.path.join(dist, "models"), exist_ok=True)
     open(os.path.join(dist, "index.html"), "w").write(html)
     for f in os.listdir(os.path.join(ROOT, "web", "models")):
-        if f.startswith(("resnet50.", "baseline.")) and not f.endswith(".ref.json"):
+        if f.startswith(("resnet50.", "baseline.", "probe.")) and not f.endswith(".ref.json"):
             shutil.copy(os.path.join(ROOT, "web", "models", f), os.path.join(dist, "models", f))
     print(f"index.html {len(html)/1e6:.2f} MB, {len(idx)} samples")
 

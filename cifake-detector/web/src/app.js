@@ -175,7 +175,7 @@ async function loadModels() {
   try { tf.env().set('WEBGL_USE_SHAPES_UNIFORMS', true); } catch (e) { /* older tfjs */ }
   try { await tf.setBackend('webgl'); } catch (e) { await tf.setBackend('cpu'); }
   await tf.ready();
-  const order = ['baseline', 'resnet'];
+  const order = ['baseline', 'resnet', 'probe'];
   for (const k of order) {
     const info = MODEL_INFO[k];
     txt.textContent = `Loading ${info.short}…`;
@@ -205,7 +205,7 @@ async function analyze() {
   $('#vTruth').innerHTML = t == null ? '<span class="badge">ground truth unknown</span>' : `<span class="badge ${t ? 'fake' : 'real'}">truth: ${t ? 'AI-generated' : 'real'}${S.cls != null && S.cls >= 0 ? ' · ' + CLASSES[S.cls] : ''}</span>`;
   drawSpectrum(u8);
   if (!m) { $('#vCall').textContent = 'Loading model…'; return; }
-  $('#vModel').textContent = MODEL_INFO[m === S.models.resnet ? 'resnet' : 'baseline'].long;
+  $('#vModel').textContent = MODEL_INFO[Object.keys(S.models).find(k => S.models[k] === m) || 'baseline'].long;
   const t0 = performance.now();
   const p = await Engine.predict(m, u8); if (tok !== analyzeToken) return;
   S.slow = m.kind === 'resnet50' && performance.now() - t0 > 700;
@@ -214,7 +214,7 @@ async function analyze() {
   $('#vConf').textContent = `${pct(fake ? p.pFake : p.pReal)} confidence`;
   $('#mFake').style.width = pct(p.pFake); $('#mReal').style.width = pct(p.pReal);
   $('#pFake').textContent = pct(p.pFake); $('#pReal').textContent = pct(p.pReal);
-  for (const [k, id] of [['resnet', '#cmpR'], ['baseline', '#cmpB']]) {
+  for (const [k, id] of [['resnet', '#cmpR'], ['probe', '#cmpP'], ['baseline', '#cmpB']]) {
     const mm = S.models[k]; if (!mm) { $(id).textContent = 'loading…'; continue; }
     const q = mm === m ? p : await Engine.predict(mm, u8); if (tok !== analyzeToken) return;
     const f = q.pFake >= .5, ok = t == null ? '' : (f === !!t ? ' <span class="badge ok">✓</span>' : ' <span class="badge no">✗</span>');

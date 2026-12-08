@@ -115,7 +115,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 .badge.fake { color: var(--fake); background: var(--fake-soft); border-color: transparent; }
 .badge.real { color: var(--real); background: var(--real-soft); border-color: transparent; }
 .badge.ok { color: var(--good); } .badge.no { color: var(--bad); }
-.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
 .compare > div { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: grid; gap: 6px; }
 .compare .mono { font-size: 1.15rem; font-weight: 600; }
 .note { font-size: .8rem; color: var(--muted); border-left: 2px solid var(--line); padding-left: 10px; }
@@ -196,7 +196,7 @@ footer { border-top: 1px solid var(--line); padding-block: 22px; color: var(--mu
 
 /* Simplified: classifier only */
 nav.tabs, #v-stress, #v-attack, #v-explore, #v-results, #v-method,
-#modelSeg, #cmpBox, #camSeg, #trace, .panel:has(#trace), .panel:has(#optJpeg),
+#camSeg, #trace, .panel:has(#trace), .panel:has(#optJpeg),
 figure:has(#cOcc), figure:has(#cSal), figure:has(#cSpec), figure:has(#cUp) { display: none !important; }
 #v-analyze { display: block !important; }
 </style>
@@ -226,7 +226,8 @@ figure:has(#cOcc), figure:has(#cSal), figure:has(#cSpec), figure:has(#cUp) { dis
         <h2>Is this image a real photo or AI-generated?</h2>
         <p>Upload an image or pick a sample. A fine-tuned ResNet-50 tells you whether it looks like a real photo or an AI-generated image, and the heatmap shows which areas it focused on.</p></div>
       <div class="seg" role="group" aria-label="Model" id="modelSeg">
-        <button data-m="resnet" aria-pressed="true">ResNet-50</button>
+        <button data-m="resnet" aria-pressed="true">ResNet-50 (fine-tuned)</button>
+        <button data-m="probe" aria-pressed="false">ResNet-50 (linear probe)</button>
         <button data-m="baseline" aria-pressed="false">Baseline CNN</button>
       </div>
     </div>
@@ -260,7 +261,8 @@ figure:has(#cOcc), figure:has(#cSal), figure:has(#cSpec), figure:has(#cUp) { dis
           <div class="meter"><span>AI-generated</span><div class="track"><div class="fill" id="mFake" style="background:var(--fake);width:0"></div></div><span class="v fake" id="pFake">–</span></div>
           <div class="meter"><span>Real photo</span><div class="track"><div class="fill" id="mReal" style="background:var(--real);width:0"></div></div><span class="v real" id="pReal">–</span></div>
           <div class="compare" id="cmpBox">
-            <div><span class="eyebrow">ResNet-50</span><span class="mono" id="cmpR">–</span></div>
+            <div><span class="eyebrow">ResNet-50 fine-tuned</span><span class="mono" id="cmpR">–</span></div>
+            <div><span class="eyebrow">ResNet-50 linear probe</span><span class="mono" id="cmpP">–</span></div>
             <div><span class="eyebrow">Baseline CNN</span><span class="mono" id="cmpB">–</span></div>
           </div>
           <p class="note">Confidence is temperature-scaled (calibrated on the validation split). This is a statistical estimate from a model trained on 32×32 Stable Diffusion v1.4 images. It is often wrong on other generators, large photos, screenshots and edited images.</p>
